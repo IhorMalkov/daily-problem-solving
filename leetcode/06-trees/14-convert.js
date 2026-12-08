@@ -1,4 +1,9 @@
-function convert(left, right) {
+function TreeNode(val, left, right) {
+    this.val = (val===undefined ? 0 : val)
+    this.left = (left===undefined ? null : left)
+    this.right = (right===undefined ? null : right)
+}
+function convert(nums, left, right) {
         if (left > right) {
             return null;
         }
@@ -7,10 +12,11 @@ function convert(left, right) {
         
         const node = new TreeNode(nums[mid]);
         
-        node.left = convert(left, mid - 1);
-        node.right = convert(mid + 1, right);
+        node.left = convert(nums, left, mid - 1);
+        node.right = convert(nums, mid + 1, right);
         
         return node;
     }
     
-    return convert(0, nums.length - 1); 
+console.log(convert([-10,-3,0,5,9], 0, 4));
+
